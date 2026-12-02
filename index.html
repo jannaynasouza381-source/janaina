@@ -1,0 +1,322 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gotham Garagem | Moto Peças & Serviços</title>
+    <!-- Importação do arquivo de estilos CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Cabeçalho e Menu de Navegação -->
+    <header class="header">
+        <div class="container nav-container">
+            <a href="#inicio" class="logo">GOTHAM <span>GARAGEM</span></a>
+            
+            <!-- Botão do menu mobile -->
+            <button class="menu-toggle" id="menu-toggle" aria-label="Abrir Menu">
+                &#9776;
+            </button>
+
+            <nav class="nav" id="nav-menu">
+                <ul class="nav-list">
+                    <li><a href="#inicio">Início</a></li>
+                    <li><a href="#sobre">Sobre Nós</a></li>
+                    <li><a href="#servicos">Serviços</a></li>
+                    <li><a href="#loja">Loja Virtual</a></li>
+                    <li><a href="#simulador">Orçamento</a></li>
+                    <li><a href="#contato">Agendamento</a></li>
+                </ul>
+            </nav>
+
+            <!-- Botão do Carrinho de Compras -->
+            <button class="btn-carrinho" id="abrir-carrinho">
+                Carrinho (<span id="contador-carrinho">0</span>)
+            </button>
+        </div>
+    </header>
+
+    <!-- Seção Principal (Hero) -->
+    <section id="inicio" class="hero">
+        <div class="hero-overlay">
+            <div class="container hero-content">
+                <h1>Alta Performance e Cuidado Extremo para Sua Moto</h1>
+                <p>Mecânica especializada, revisão preventiva, customização e as melhores moto peças do mercado em um só lugar.</p>
+                <div class="hero-buttons">
+                    <a href="#loja" class="btn btn-primary">Ver Moto Peças</a>
+                    <a href="#contato" class="btn btn-secondary">Agendar Revisão</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 1: Sobre a Empresa -->
+    <section id="sobre" class="section">
+        <div class="container grid-sobre">
+            <div class="sobre-texto">
+                <h2 class="section-title">Sobre a Gotham Garagem</h2>
+                <p>A <strong>Gotham Garagem</strong> nasceu da paixão por duas rodas e pela engenharia mecânica de precisão. Atendemos desde motos urbanas do dia a dia até modelos esportivos e custom de alta cilindrada.</p>
+                <p>Contamos com equipamentos modernos de diagnóstico eletrônico, peças originais e uma equipe pronta para garantir sua segurança e desempenho nas ruas ou pistas.</p>
+                
+                <!-- Status da Oficina atualizado via JavaScript -->
+                <div class="status-box">
+                    <span id="status-oficina" class="status-badge">Verificando horário...</span>
+                    <p class="horario-texto"><strong>Funcionamento:</strong> Seg a Sex: 07:00 às 18:00 | Sáb: 07:00 às 13:00</p>
+                </div>
+            </div>
+            <div class="sobre-imagem">
+                <img src="https://images.unsplash.com/photo-1558981403-c5f9899a28bc?auto=format&fit=crop&w=800&q=80" alt="Oficina de motos Gotham Garagem">
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 2: Nossos Serviços -->
+    <section id="servicos" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title text-center">Serviços Especializados</h2>
+            <p class="section-subtitle text-center">Manutenção completa com garantia e transparência.</p>
+            
+            <div class="cards-grid">
+                <div class="card">
+                    <h3>Revisão Geral</h3>
+                    <p>Inspeção completa de freios, suspensão, cabos, fluídos, velas e injeção eletrônica para máxima segurança.</p>
+                    <span class="preco-tag">A partir de R$ 180,00</span>
+                </div>
+                <div class="card">
+                    <h3>Troca de Óleo e Filtros</h3>
+                    <p>Lubrificantes sintéticos e semissintéticos de alta performance com substituição de filtro de óleo e ar.</p>
+                    <span class="preco-tag">A partir de R$ 85,00</span>
+                </div>
+                <div class="card">
+                    <h3>Relação e Pneus</h3>
+                    <p>Substituição de kit relação (coroa, pinhão e corrente), balanceamento e troca de pneus esportivos e urbanos.</p>
+                    <span class="preco-tag">A partir de R$ 120,00</span>
+                </div>
+                <div class="card">
+                    <h3>Elétrica e Injeção</h3>
+                    <p>Diagnóstico por scanner, reparo de chicotes, troca de bateria, estator e limpeza de bicos injetores.</p>
+                    <span class="preco-tag">A partir de R$ 110,00</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 3: Loja Virtual de Moto Peças -->
+    <section id="loja" class="section">
+        <div class="container">
+            <h2 class="section-title text-center">Loja Virtual - Moto Peças</h2>
+            <p class="section-subtitle text-center">Filtre por categoria e adicione peças ao seu pedido.</p>
+
+            <!-- Filtro Interativo de Categorias -->
+            <div class="filtros">
+                <button class="btn-filtro active" data-categoria="todos">Todos</button>
+                <button class="btn-filtro" data-categoria="motor">Motor & Óleo</button>
+                <button class="btn-filtro" data-categoria="freios">Freios & Transmissão</button>
+                <button class="btn-filtro" data-categoria="acessorios">Acessórios</button>
+            </div>
+
+            <!-- Vitrine de Produtos -->
+            <div class="produtos-grid" id="lista-produtos">
+                <div class="produto-card" data-categoria="motor">
+                    <img src="https://images.unsplash.com/photo-1635073908681-b4dfbd6015e8?auto=format&fit=crop&w=500&q=80" alt="Óleo Sintético 10W40">
+                    <div class="produto-info">
+                        <h3>Óleo Sintético 10W40 (1L)</h3>
+                        <p>Alta proteção térmica para motores 4 tempos.</p>
+                        <div class="produto-footer">
+                            <span class="preco">R$ 68,90</span>
+                            <button class="btn btn-primary btn-add" data-nome="Óleo Sintético 10W40" data-preco="68.90">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produto-card" data-categoria="freios">
+                    <img src="https://images.unsplash.com/photo-1599819811279-d5ad9cccf838?auto=format&fit=crop&w=500&q=80" alt="Kit Relação Aço 1045">
+                    <div class="produto-info">
+                        <h3>Kit Relação Aço 1045</h3>
+                        <p>Corrente com retentor, coroa e pinhão reforçados.</p>
+                        <div class="produto-footer">
+                            <span class="preco">R$ 245,00</span>
+                            <button class="btn btn-primary btn-add" data-nome="Kit Relação Aço 1045" data-preco="245.00">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produto-card" data-categoria="freios">
+                    <img src="https://images.unsplash.com/photo-1568772585407-9361f9bf3a87?auto=format&fit=crop&w=500&q=80" alt="Pastilha de Freio Sinterizada">
+                    <div class="produto-info">
+                        <h3>Pastilha de Freio Sinterizada</h3>
+                        <p>Frenagem precisa em pistas secas ou molhadas.</p>
+                        <div class="produto-footer">
+                            <span class="preco">R$ 89,90</span>
+                            <button class="btn btn-primary btn-add" data-nome="Pastilha de Freio Sinterizada" data-preco="89.90">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produto-card" data-categoria="acessorios">
+                    <img src="https://images.unsplash.com/photo-1558981806-ec527fa84c39?auto=format&fit=crop&w=500&q=80" alt="Capacete Esportivo Fosco">
+                    <div class="produto-info">
+                        <h3>Capacete Gotham Black Fosco</h3>
+                        <p>Viseira antirrisco, entradas de ar e forro removível.</p>
+                        <div class="produto-footer">
+                            <span class="preco">R$ 499,00</span>
+                            <button class="btn btn-primary btn-add" data-nome="Capacete Gotham Black Fosco" data-preco="499.00">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produto-card" data-categoria="motor">
+                    <img src="https://images.unsplash.com/photo-1615172282427-9a57ef2d142e?auto=format&fit=crop&w=500&q=80" alt="Vela de Ignição Iridium">
+                    <div class="produto-info">
+                        <h3>Vela de Ignição Iridium</h3>
+                        <p>Partida rápida, melhor queima e economia de combustível.</p>
+                        <div class="produto-footer">
+                            <span class="preco">R$ 79,00</span>
+                            <button class="btn btn-primary btn-add" data-nome="Vela de Ignição Iridium" data-preco="79.00">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="produto-card" data-categoria="acessorios">
+                    <img src="https://images.unsplash.com/photo-1591637333184-19aa84b3e01f?auto=format&fit=crop&w=500&q=80" alt="Manopla Esportiva Alumínio">
+                    <div class="produto-info">
+                        <h3>Manopla Esportiva Alumínio</h3>
+                        <p>Acabamento anodizado preto com aderência ergonômica.</p>
+                        <div class="produto-footer">
+                            <span class="preco">R$ 65,00</span>
+                            <button class="btn btn-primary btn-add" data-nome="Manopla Esportiva Alumínio" data-preco="65.00">Comprar</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 4: Simulador de Orçamento de Oficina -->
+    <section id="simulador" class="section section-dark">
+        <div class="container">
+            <h2 class="section-title text-center">Simulador de Orçamento</h2>
+            <p class="section-subtitle text-center">Selecione os serviços desejados para calcular o valor estimado na oficina.</p>
+
+            <div class="simulador-box">
+                <div class="simulador-opcoes">
+                    <label class="checkbox-item">
+                        <input type="checkbox" class="servico-check" value="180">
+                        <span>Revisão Geral Completa (R$ 180,00)</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" class="servico-check" value="85">
+                        <span>Troca de Óleo + Filtro (R$ 85,00)</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" class="servico-check" value="120">
+                        <span>Troca de Kit Relação (R$ 120,00)</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" class="servico-check" value="95">
+                        <span>Alinhamento e Balanceamento (R$ 95,00)</span>
+                    </label>
+                    <label class="checkbox-item">
+                        <input type="checkbox" class="servico-check" value="110">
+                        <span>Diagnóstico Eletrônico / Injeção (R$ 110,00)</span>
+                    </label>
+                </div>
+
+                <div class="simulador-resultado">
+                    <h3>Total Estimado</h3>
+                    <p class="valor-total" id="valor-simulador">R$ 0,00</p>
+                    <p class="obs-simulador">*Valores referentes à mão de obra básica. Peças adicionais podem ser incluídas na loja.</p>
+                    <button type="button" class="btn btn-secondary" id="limpar-simulador">Limpar Seleção</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Seção 5: Agendamento / Contato com Validação -->
+    <section id="contato" class="section">
+        <div class="container">
+            <h2 class="section-title text-center">Agende Seu Serviço</h2>
+            <p class="section-subtitle text-center">Preencha os dados abaixo para reservar seu horário na Gotham Garagem.</p>
+
+            <form id="form-agendamento" class="form-box" novalidate>
+                <div class="form-group">
+                    <label for="nome">Nome Completo *</label>
+                    <input type="text" id="nome" placeholder="Ex: Bruce Wayne" required>
+                </div>
+
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="telefone">Telefone / WhatsApp *</label>
+                        <input type="tel" id="telefone" placeholder="(11) 99999-9999" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="moto">Modelo / Cilindrada da Moto *</label>
+                        <input type="text" id="moto" placeholder="Ex: Yamaha MT-07" required>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label for="data-servico">Data Preferencial *</label>
+                    <input type="date" id="data-servico" required>
+                </div>
+
+                <div class="form-group">
+                    <label for="descricao">Descrição do Serviço ou Problema</label>
+                    <textarea id="descricao" rows="4" placeholder="Descreva o que sua moto precisa..."></textarea>
+                </div>
+
+                <button type="submit" class="btn btn-primary btn-block">Confirmar Agendamento</button>
+                <div id="mensagem-form" class="mensagem-feedback"></div>
+            </form>
+        </div>
+    </section>
+
+    <!-- Modal do Carrinho de Compras -->
+    <div class="modal" id="modal-carrinho">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>Seu Carrinho - Gotham Garagem</h3>
+                <button class="fechar-modal" id="fechar-carrinho">&times;</button>
+            </div>
+            <div class="modal-body" id="itens-carrinho">
+                <p class="carrinho-vazio">Seu carrinho está vazio.</p>
+            </div>
+            <div class="modal-footer">
+                <div class="carrinho-total">
+                    Total: <strong id="total-carrinho">R$ 0,00</strong>
+                </div>
+                <button class="btn btn-primary btn-block" id="finalizar-compra">Finalizar Pedido</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Rodapé -->
+    <footer class="footer">
+        <div class="container footer-grid">
+            <div>
+                <h3 class="logo">GOTHAM <span>GARAGEM</span></h3>
+                <p>Mecânica de motos, revisão, preparação e loja de peças e acessórios.</p>
+            </div>
+            <div>
+                <h4>Horário de Atendimento</h4>
+                <p>Segunda a Sexta: 07:00 às 18:00</p>
+                <p>Sábado: 07:00 às 13:00</p>
+                <p>Domingo: Fechado</p>
+            </div>
+            <div>
+                <h4>Contato</h4>
+                <p>Rua. 01, 102 - Jardim Vitoria II</p>
+                <p>Telefone: (14) 99758-1211</p>
+                <p>contato@gothamgaragem.com.br</p>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Gotham Garagem - Moto Peças & Serviços. Todos os direitos reservados.</p>
+        </div>
+    </footer>
+
+    <!-- Importação do arquivo JavaScript -->
+    <script src="script.js"></script>
+</body>
+</html>
